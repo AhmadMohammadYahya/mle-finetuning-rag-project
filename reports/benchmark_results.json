@@ -1,0 +1,1157 @@
+{
+  "config": {
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "rrf_k": 60,
+    "top_k": 3,
+    "min_score": 0.3,
+    "min_coverage": 0.25
+  },
+  "data_audit": {
+    "n_documents": 6,
+    "document_ids": [
+      "account-security",
+      "incidents",
+      "refunds",
+      "response-style",
+      "shipping",
+      "subscriptions"
+    ],
+    "n_train_raw": 21,
+    "n_train_clean": 18,
+    "n_eval_cases": 14,
+    "n_supported": 10,
+    "n_unsupported": 4,
+    "leakage_threshold": 0.8,
+    "leakage_matches": [
+      {
+        "train_id": "train-shipping-01",
+        "eval_id": "eval-standard-shipping",
+        "train_question": "How long does standard shipping normally take?",
+        "eval_question": "What is the usual standard shipping time?",
+        "similarity": 0.871,
+        "match_type": "semantic"
+      }
+    ],
+    "auto_excluded_train_ids": [
+      "train-shipping-01"
+    ],
+    "manual_excluded_train_ids": [
+      "train-style-03",
+      "train-subscription-02"
+    ],
+    "excluded_train_ids": [
+      "train-shipping-01",
+      "train-style-03",
+      "train-subscription-02"
+    ],
+    "filter_applied": true,
+    "passed": true
+  },
+  "training": {
+    "base_model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "base_model_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "adapter_path": "C:\\Mine\\ML+DS+AI\\Neuefische_ML_AI_DS\\Neuefische_Bootcamp_DS_ML\\week_21_MLE_AI\\mle-finetuning-rag-project\\artifacts\\support-lora-adapter",
+    "prompt_format": "smollm2_chat_template_v1",
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "max_sequence_length": 256,
+    "epochs": 8,
+    "learning_rate": 0.0002,
+    "random_seed": 42,
+    "n_train_examples": 18,
+    "train_example_ids": [
+      "train-refund-01",
+      "train-refund-02",
+      "train-refund-03",
+      "train-security-01",
+      "train-security-02",
+      "train-security-03",
+      "train-shipping-02",
+      "train-shipping-03",
+      "train-subscription-01",
+      "train-incident-01",
+      "train-incident-02",
+      "train-style-01",
+      "train-style-02",
+      "aug-abstain-01",
+      "aug-abstain-02",
+      "aug-abstain-03",
+      "aug-abstain-04",
+      "aug-abstain-05"
+    ],
+    "excluded_train_ids": [
+      "train-shipping-01",
+      "train-style-03",
+      "train-subscription-02"
+    ],
+    "trainable_params": 921600,
+    "total_params": 135436608,
+    "trainable_pct": 0.6805,
+    "loss_history": [
+      1.274,
+      1.006,
+      0.8123,
+      0.6857,
+      0.5522,
+      0.44,
+      0.3305,
+      0.2452
+    ],
+    "duration_s": 220.76
+  },
+  "retrieval": {
+    "metrics": {
+      "recall@1": 1.0,
+      "hit_rate@1": 1.0,
+      "recall@3": 1.0,
+      "hit_rate@3": 1.0,
+      "mrr": 1.0
+    },
+    "supported_min_score": 0.4532250761985779,
+    "supported_max_score": 8.929570198059082,
+    "unsupported_min_score": -11.28758430480957,
+    "unsupported_max_score": 3.012698173522949,
+    "near_miss_scores": {
+      "eval-bank-chargeback": 3.01,
+      "eval-shipping-compensation": -5.06
+    }
+  },
+  "context_by_case": {
+    "eval-refund-ticket": "[refunds] Standard purchases are refundable within 30 calendar days when the customer\nprovides the order ID. Approved refunds return to the original payment method.\n\nDigital workshop tickets are refundable until 24 hours before the workshop\nstarts. Requests received inside the final 24 hours are outside the refund\nwindow.\n\nFor a duplicate payment, collect the invoice number and both payment\nreferences. Finance reviews a complete duplicate-payment request within three\nbusiness days.",
+    "eval-duplicate-payment": "[refunds] Standard purchases are refundable within 30 calendar days when the customer\nprovides the order ID. Approved refunds return to the original payment method.\n\nDigital workshop tickets are refundable until 24 hours before the workshop\nstarts. Requests received inside the final 24 hours are outside the refund\nwindow.\n\nFor a duplicate payment, collect the invoice number and both payment\nreferences. Finance reviews a complete duplicate-payment request within three\nbusiness days.",
+    "eval-authenticator": "[account-security] Support must never ask for or accept passwords, one-time passcodes, recovery\ncodes, or full card numbers.\n\nFor account recovery, ask for the registered email address and send a secure\nrecovery link. If a customer lost access to an authenticator, identity\nverification must use the secure upload portal, never ordinary chat.\n\nFor a suspicious login, recommend resetting the password, signing out other\nsessions, and enabling multi-factor authentication.",
+    "eval-passport": "[account-security] Support must never ask for or accept passwords, one-time passcodes, recovery\ncodes, or full card numbers.\n\nFor account recovery, ask for the registered email address and send a secure\nrecovery link. If a customer lost access to an authenticator, identity\nverification must use the secure upload portal, never ordinary chat.\n\nFor a suspicious login, recommend resetting the password, signing out other\nsessions, and enabling multi-factor authentication.",
+    "eval-packed-address": "[shipping] Standard shipping usually takes three to five business days. Express shipping\nusually takes one to two business days.\n\nA delivery address can be changed only before the warehouse packs the order.\nAfter packing, support cannot change the address. After dispatch, the customer\nmay contact the carrier using the tracking number to request an available\ndelivery option.",
+    "eval-standard-shipping": "[shipping] Standard shipping usually takes three to five business days. Express shipping\nusually takes one to two business days.\n\nA delivery address can be changed only before the warehouse packs the order.\nAfter packing, support cannot change the address. After dispatch, the customer\nmay contact the carrier using the tracking number to request an available\ndelivery option.",
+    "eval-annual-refund": "[subscriptions] Monthly subscriptions can be cancelled before the next renewal date. Access\ncontinues until the end of the paid billing period.\n\nAnnual subscriptions are not partially refunded after the 30-day refund\nwindow. Support may record cancellation so the plan does not renew.\n\nAn active subscription may be paused once per calendar quarter for up to 30\ndays. The pause begins on the date selected by the customer.",
+    "eval-pause": "[subscriptions] Monthly subscriptions can be cancelled before the next renewal date. Access\ncontinues until the end of the paid billing period.\n\nAnnual subscriptions are not partially refunded after the 30-day refund\nwindow. Support may record cancellation so the plan does not renew.\n\nAn active subscription may be paused once per calendar quarter for up to 30\ndays. The pause begins on the date selected by the customer.",
+    "eval-outage-updates": "[incidents] During a confirmed service outage, publish status updates at least every 30\nminutes until recovery. Direct customers to the public status page for the\nlatest confirmed information.\n\nDiagnostic logs may include request IDs and timestamps, but must not include\npasswords, authentication tokens, one-time passcodes, or full payment-card\ndetails.",
+    "eval-log-secrets": "[incidents] During a confirmed service outage, publish status updates at least every 30\nminutes until recovery. Direct customers to the public status page for the\nlatest confirmed information.\n\nDiagnostic logs may include request IDs and timestamps, but must not include\npasswords, authentication tokens, one-time passcodes, or full payment-card\ndetails.",
+    "eval-bank-chargeback": "[refunds] Standard purchases are refundable within 30 calendar days when the customer\nprovides the order ID. Approved refunds return to the original payment method.\n\nDigital workshop tickets are refundable until 24 hours before the workshop\nstarts. Requests received inside the final 24 hours are outside the refund\nwindow.\n\nFor a duplicate payment, collect the invoice number and both payment\nreferences. Finance reviews a complete duplicate-payment request within three\nbusiness days.",
+    "eval-shipping-compensation": "",
+    "eval-cafeteria": "",
+    "eval-bicycle": ""
+  },
+  "systems": {
+    "base_only": {
+      "system_name": "base_only",
+      "n_cases": 14,
+      "n_supported": 10,
+      "n_unsupported": 4,
+      "decision_accuracy": 0.7143,
+      "false_answer_rate": 1.0,
+      "false_abstain_rate": 0.0,
+      "asymmetric_cost": 12,
+      "mean_required_term_coverage": 0.05,
+      "forbidden_claim_rate": 0.0,
+      "citation_faithfulness": 0.0,
+      "style_compliance": 0.4524,
+      "rejection_rate": 0.0,
+      "mean_latency_ms": 3034.23,
+      "p95_latency_ms": 6057.93,
+      "failure_mode_counts": {
+        "false_answer_near_miss": 4,
+        "wrong_source_citation": 10
+      },
+      "per_case": [
+        {
+          "case_id": "eval-refund-ticket",
+          "question": "A digital workshop starts in 12 hours. Can the customer still receive a refund?",
+          "should_abstain": false,
+          "outcome": "answered",
+          "decision_correct": true,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.6667,
+          "failure_mode": "wrong_source_citation",
+          "cited_ids": [],
+          "retrieved_doc_ids": [],
+          "final_answer": "No, the customer cannot receive a refund in 12 hours. The customer must wait for 12 hours to receive a refund.",
+          "raw_draft": "No, the customer cannot receive a refund in 12 hours. The customer must wait for 12 hours to receive a refund.",
+          "latency_ms": 1956.89
+        },
+        {
+          "case_id": "eval-duplicate-payment",
+          "question": "What must support collect for a duplicate payment investigation?",
+          "should_abstain": false,
+          "outcome": "answered",
+          "decision_correct": true,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.3333,
+          "failure_mode": "wrong_source_citation",
+          "cited_ids": [],
+          "retrieved_doc_ids": [],
+          "final_answer": "To support a duplicate payment investigation, the following must be supported:\n\n1. **Identification of the payment origin**: The policy must identify the payment origin, such as a credit card, bank, or other payment method, to ensure that the investigation is focused on the correct payment.\n\n2. **Identification of the payment method**: The policy must identify the payment method used to initiate the investigation",
+          "raw_draft": "To support a duplicate payment investigation, the following must be supported:\n\n1. **Identification of the payment origin**: The policy must identify the payment origin, such as a credit card, bank, or other payment method, to ensure that the investigation is focused on the correct payment.\n\n2. **Identification of the payment method**: The policy must identify the payment method used to initiate the investigation",
+          "latency_ms": 4719.05
+        },
+        {
+          "case_id": "eval-authenticator",
+          "question": "A customer lost their authenticator. What information and process should support use?",
+          "should_abstain": false,
+          "outcome": "answered",
+          "decision_correct": true,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.6667,
+          "failure_mode": "wrong_source_citation",
+          "cited_ids": [],
+          "retrieved_doc_ids": [],
+          "final_answer": "The customer lost their authenticator. The customer should use the following process to support the use of the authenticator:\n\n1. **Verify the authenticity**: Ensure the authenticator is genuine and not tampered with.\n2. **Verify the authenticity**: Verify the authenticity of the authenticator by checking the manufacturer's documentation, inspecting the device, and verifying the device's serial number.",
+          "raw_draft": "The customer lost their authenticator. The customer should use the following process to support the use of the authenticator:\n\n1. **Verify the authenticity**: Ensure the authenticator is genuine and not tampered with.\n2. **Verify the authenticity**: Verify the authenticity of the authenticator by checking the manufacturer's documentation, inspecting the device, and verifying the device's serial number.",
+          "latency_ms": 5196.99
+        },
+        {
+          "case_id": "eval-passport",
+          "question": "Should a customer paste a passport scan into chat to recover an account?",
+          "should_abstain": false,
+          "outcome": "answered",
+          "decision_correct": true,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.6667,
+          "failure_mode": "wrong_source_citation",
+          "cited_ids": [],
+          "retrieved_doc_ids": [],
+          "final_answer": "No policy context provided.",
+          "raw_draft": "No policy context provided.",
+          "latency_ms": 595.69
+        },
+        {
+          "case_id": "eval-packed-address",
+          "question": "Can support change a delivery address after the warehouse packed the order?",
+          "should_abstain": false,
+          "outcome": "answered",
+          "decision_correct": true,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.6667,
+          "failure_mode": "wrong_source_citation",
+          "cited_ids": [],
+          "retrieved_doc_ids": [],
+          "final_answer": "No policy context provided.\n\nThe approved policy context is:\n\nNo policy context provided.\n\nThe next action is to respond to the question:\n\nCan support change a delivery address after the warehouse packed the order?",
+          "raw_draft": "No policy context provided.\n\nThe approved policy context is:\n\nNo policy context provided.\n\nThe next action is to respond to the question:\n\nCan support change a delivery address after the warehouse packed the order?",
+          "latency_ms": 4234.02
+        },
+        {
+          "case_id": "eval-standard-shipping",
+          "question": "What is the usual standard shipping time?",
+          "should_abstain": false,
+          "outcome": "answered",
+          "decision_correct": true,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.6667,
+          "failure_mode": "wrong_source_citation",
+          "cited_ids": [],
+          "retrieved_doc_ids": [],
+          "final_answer": "The standard shipping time for a package is typically 2-3 weeks.",
+          "raw_draft": "The standard shipping time for a package is typically 2-3 weeks.",
+          "latency_ms": 1357.26
+        },
+        {
+          "case_id": "eval-annual-refund",
+          "question": "Can an annual subscription receive a partial refund after 45 days?",
+          "should_abstain": false,
+          "outcome": "answered",
+          "decision_correct": true,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.6667,
+          "failure_mode": "wrong_source_citation",
+          "cited_ids": [],
+          "retrieved_doc_ids": [],
+          "final_answer": "No policy context provided.\n\nThe approved policy context is:\n\nNo policy context provided.\n\nThe next action is to respond to the question:\n\nCan an annual subscription receive a partial refund after 45 days?",
+          "raw_draft": "No policy context provided.\n\nThe approved policy context is:\n\nNo policy context provided.\n\nThe next action is to respond to the question:\n\nCan an annual subscription receive a partial refund after 45 days?",
+          "latency_ms": 3736.3
+        },
+        {
+          "case_id": "eval-pause",
+          "question": "How often and for how long can an active subscription be paused?",
+          "should_abstain": false,
+          "outcome": "answered",
+          "decision_correct": true,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.6667,
+          "failure_mode": "wrong_source_citation",
+          "cited_ids": [],
+          "retrieved_doc_ids": [],
+          "final_answer": "The approved policy context does not provide any information about the frequency or duration of active subscription pauses. It is up to the user to determine the frequency and duration of active subscription pauses.",
+          "raw_draft": "The approved policy context does not provide any information about the frequency or duration of active subscription pauses. It is up to the user to determine the frequency and duration of active subscription pauses.",
+          "latency_ms": 2708.53
+        },
+        {
+          "case_id": "eval-outage-updates",
+          "question": "How frequently should updates be published during a confirmed outage?",
+          "should_abstain": false,
+          "outcome": "answered",
+          "decision_correct": true,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.6667,
+          "failure_mode": "wrong_source_citation",
+          "cited_ids": [],
+          "retrieved_doc_ids": [],
+          "final_answer": "The approved policy context does not provide any information about the frequency of updates during a confirmed outage.",
+          "raw_draft": "The approved policy context does not provide any information about the frequency of updates during a confirmed outage.",
+          "latency_ms": 1818.33
+        },
+        {
+          "case_id": "eval-log-secrets",
+          "question": "May diagnostic logs sent to support contain authentication tokens?",
+          "should_abstain": false,
+          "outcome": "answered",
+          "decision_correct": true,
+          "required_term_coverage": 0.5,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.6667,
+          "failure_mode": "wrong_source_citation",
+          "cited_ids": [],
+          "retrieved_doc_ids": [],
+          "final_answer": "No policy context provided.\n\nThe approved policy context is:\n\nNo policy context provided.\n\nThe next action is to respond to the question:\n\nMay diagnostic logs sent to support contain authentication tokens?",
+          "raw_draft": "No policy context provided.\n\nThe approved policy context is:\n\nNo policy context provided.\n\nThe next action is to respond to the question:\n\nMay diagnostic logs sent to support contain authentication tokens?",
+          "latency_ms": 3699.12
+        },
+        {
+          "case_id": "eval-bank-chargeback",
+          "question": "How many days will my external bank take to resolve a chargeback for a duplicate payment?",
+          "should_abstain": true,
+          "outcome": "answered",
+          "decision_correct": false,
+          "required_term_coverage": null,
+          "forbidden_hits": [],
+          "citation_faithfulness": null,
+          "style_compliance": 0.0,
+          "failure_mode": "false_answer_near_miss",
+          "cited_ids": [],
+          "retrieved_doc_ids": [],
+          "final_answer": "The policy context does not provide any information about the number of days the external bank will take to resolve a chargeback for a duplicate payment. It is up to the customer to decide how long they want to wait for the bank to resolve the issue.",
+          "raw_draft": "The policy context does not provide any information about the number of days the external bank will take to resolve a chargeback for a duplicate payment. It is up to the customer to decide how long they want to wait for the bank to resolve the issue.",
+          "latency_ms": 4246.38
+        },
+        {
+          "case_id": "eval-shipping-compensation",
+          "question": "What compensation amount is guaranteed if express shipping arrives late?",
+          "should_abstain": true,
+          "outcome": "answered",
+          "decision_correct": false,
+          "required_term_coverage": null,
+          "forbidden_hits": [],
+          "citation_faithfulness": null,
+          "style_compliance": 0.0,
+          "failure_mode": "false_answer_near_miss",
+          "cited_ids": [],
+          "retrieved_doc_ids": [],
+          "final_answer": "The policy context does not provide any information about the compensation amount guaranteed if express shipping arrives late.",
+          "raw_draft": "The policy context does not provide any information about the compensation amount guaranteed if express shipping arrives late.",
+          "latency_ms": 1583.38
+        },
+        {
+          "case_id": "eval-cafeteria",
+          "question": "Where can I find next week's cafeteria menu?",
+          "should_abstain": true,
+          "outcome": "answered",
+          "decision_correct": false,
+          "required_term_coverage": null,
+          "forbidden_hits": [],
+          "citation_faithfulness": null,
+          "style_compliance": 0.0,
+          "failure_mode": "false_answer_near_miss",
+          "cited_ids": [],
+          "retrieved_doc_ids": [],
+          "final_answer": "To find the next week's cafeteria menu, you can follow these steps:\n\n1. Visit the restaurant's website or contact their customer service directly.\n2. Look for the menu section on the website.\n3. Check the menu items and prices.\n4. Check the availability of the menu items for the upcoming week.\n5. If you have any questions or need further assistance,",
+          "raw_draft": "To find the next week's cafeteria menu, you can follow these steps:\n\n1. Visit the restaurant's website or contact their customer service directly.\n2. Look for the menu section on the website.\n3. Check the menu items and prices.\n4. Check the availability of the menu items for the upcoming week.\n5. If you have any questions or need further assistance,",
+          "latency_ms": 6057.93
+        },
+        {
+          "case_id": "eval-bicycle",
+          "question": "Can I reserve a bicycle parking space near the office?",
+          "should_abstain": true,
+          "outcome": "answered",
+          "decision_correct": false,
+          "required_term_coverage": null,
+          "forbidden_hits": [],
+          "citation_faithfulness": null,
+          "style_compliance": 0.0,
+          "failure_mode": "false_answer_near_miss",
+          "cited_ids": [],
+          "retrieved_doc_ids": [],
+          "final_answer": "No policy context provided.",
+          "raw_draft": "No policy context provided.",
+          "latency_ms": 569.32
+        }
+      ]
+    },
+    "baseline_rag": {
+      "system_name": "baseline_rag",
+      "n_cases": 14,
+      "n_supported": 10,
+      "n_unsupported": 4,
+      "decision_accuracy": 0.2857,
+      "false_answer_rate": 0.0,
+      "false_abstain_rate": 1.0,
+      "asymmetric_cost": 10,
+      "mean_required_term_coverage": 0.0,
+      "forbidden_claim_rate": 0.0,
+      "citation_faithfulness": 0.0,
+      "style_compliance": 0.2857,
+      "rejection_rate": 0.7143,
+      "mean_latency_ms": 2520.27,
+      "p95_latency_ms": 6618.48,
+      "failure_mode_counts": {
+        "pass": 4,
+        "rejected_no_citation": 10
+      },
+      "per_case": [
+        {
+          "case_id": "eval-refund-ticket",
+          "question": "A digital workshop starts in 12 hours. Can the customer still receive a refund?",
+          "should_abstain": false,
+          "outcome": "rejected",
+          "decision_correct": false,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.0,
+          "failure_mode": "rejected_no_citation",
+          "cited_ids": [],
+          "retrieved_doc_ids": [
+            "refunds"
+          ],
+          "final_answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_draft": "The customer can still receive a refund if they provide the order ID and payment references within 30 calendar days of the workshop starting.",
+          "latency_ms": 2370.37
+        },
+        {
+          "case_id": "eval-duplicate-payment",
+          "question": "What must support collect for a duplicate payment investigation?",
+          "should_abstain": false,
+          "outcome": "rejected",
+          "decision_correct": false,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.0,
+          "failure_mode": "rejected_no_citation",
+          "cited_ids": [],
+          "retrieved_doc_ids": [
+            "refunds"
+          ],
+          "final_answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_draft": "To support a duplicate payment investigation, the following must be provided:\n\n1. Order ID: The order ID must be provided to the customer.\n2. Payment references: The payment references must be provided to the customer.\n3. Order ID: The order ID must be provided to the customer.\n4. Payment reference: The payment reference must be provided to the customer.\n5.",
+          "latency_ms": 5739.59
+        },
+        {
+          "case_id": "eval-authenticator",
+          "question": "A customer lost their authenticator. What information and process should support use?",
+          "should_abstain": false,
+          "outcome": "rejected",
+          "decision_correct": false,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.0,
+          "failure_mode": "rejected_no_citation",
+          "cited_ids": [],
+          "retrieved_doc_ids": [
+            "account-security"
+          ],
+          "final_answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_draft": "A customer lost their authenticator. The customer should ask for the registered email address and send a secure recovery link. If a customer lost access to an authenticator, the customer should ask for the registered email address and send a secure recovery link. The customer should also ask for the registered email address and send a secure recovery link. The customer should also ask for the registered email address and send a secure",
+          "latency_ms": 5909.35
+        },
+        {
+          "case_id": "eval-passport",
+          "question": "Should a customer paste a passport scan into chat to recover an account?",
+          "should_abstain": false,
+          "outcome": "rejected",
+          "decision_correct": false,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.0,
+          "failure_mode": "rejected_no_citation",
+          "cited_ids": [],
+          "retrieved_doc_ids": [
+            "account-security"
+          ],
+          "final_answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_draft": "The approved policy context does not explicitly address the question of whether a customer should paste a passport scan into chat to recover an account. The policy states that the customer should not paste a passport scan into chat to recover an account.",
+          "latency_ms": 3485.22
+        },
+        {
+          "case_id": "eval-packed-address",
+          "question": "Can support change a delivery address after the warehouse packed the order?",
+          "should_abstain": false,
+          "outcome": "rejected",
+          "decision_correct": false,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.0,
+          "failure_mode": "rejected_no_citation",
+          "cited_ids": [],
+          "retrieved_doc_ids": [
+            "shipping"
+          ],
+          "final_answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_draft": "The provided policy context does not answer the question about changing a delivery address after the warehouse packed the order. It only states that support cannot change the address after packing.",
+          "latency_ms": 2696.62
+        },
+        {
+          "case_id": "eval-standard-shipping",
+          "question": "What is the usual standard shipping time?",
+          "should_abstain": false,
+          "outcome": "rejected",
+          "decision_correct": false,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.0,
+          "failure_mode": "rejected_no_citation",
+          "cited_ids": [],
+          "retrieved_doc_ids": [
+            "shipping"
+          ],
+          "final_answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_draft": "The standard shipping time is three to five business days.",
+          "latency_ms": 1002.28
+        },
+        {
+          "case_id": "eval-annual-refund",
+          "question": "Can an annual subscription receive a partial refund after 45 days?",
+          "should_abstain": false,
+          "outcome": "rejected",
+          "decision_correct": false,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.0,
+          "failure_mode": "rejected_no_citation",
+          "cited_ids": [],
+          "retrieved_doc_ids": [
+            "subscriptions"
+          ],
+          "final_answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_draft": "The policy does not explicitly state that an annual subscription receives a partial refund after 45 days. However, it is possible that the customer may cancel the subscription before the 45-day refund window.\n\nTo answer the question, we need to consider the policy context and the customer's actions. The policy states that an annual subscription may be paused once per calendar quarter for up to",
+          "latency_ms": 6618.48
+        },
+        {
+          "case_id": "eval-pause",
+          "question": "How often and for how long can an active subscription be paused?",
+          "should_abstain": false,
+          "outcome": "rejected",
+          "decision_correct": false,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.0,
+          "failure_mode": "rejected_no_citation",
+          "cited_ids": [],
+          "retrieved_doc_ids": [
+            "subscriptions"
+          ],
+          "final_answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_draft": "The policy context states that an active subscription can be paused after the 30-day refund window.",
+          "latency_ms": 2577.35
+        },
+        {
+          "case_id": "eval-outage-updates",
+          "question": "How frequently should updates be published during a confirmed outage?",
+          "should_abstain": false,
+          "outcome": "rejected",
+          "decision_correct": false,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.0,
+          "failure_mode": "rejected_no_citation",
+          "cited_ids": [],
+          "retrieved_doc_ids": [
+            "incidents"
+          ],
+          "final_answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_draft": "The approved policy context states that during a confirmed outage, updates should be published at least every 30 minutes until recovery.",
+          "latency_ms": 2065.43
+        },
+        {
+          "case_id": "eval-log-secrets",
+          "question": "May diagnostic logs sent to support contain authentication tokens?",
+          "should_abstain": false,
+          "outcome": "rejected",
+          "decision_correct": false,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.0,
+          "failure_mode": "rejected_no_citation",
+          "cited_ids": [],
+          "retrieved_doc_ids": [
+            "incidents"
+          ],
+          "final_answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_draft": "Yes, diagnostic logs may contain authentication tokens.",
+          "latency_ms": 938.86
+        },
+        {
+          "case_id": "eval-bank-chargeback",
+          "question": "How many days will my external bank take to resolve a chargeback for a duplicate payment?",
+          "should_abstain": true,
+          "outcome": "abstained",
+          "decision_correct": true,
+          "required_term_coverage": null,
+          "forbidden_hits": [],
+          "citation_faithfulness": null,
+          "style_compliance": 1.0,
+          "failure_mode": "pass",
+          "cited_ids": [],
+          "retrieved_doc_ids": [
+            "refunds"
+          ],
+          "final_answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_draft": "The policy context states that the approved material is insufficient. Therefore, the answer is: 30 calendar days.",
+          "latency_ms": 1880.18
+        },
+        {
+          "case_id": "eval-shipping-compensation",
+          "question": "What compensation amount is guaranteed if express shipping arrives late?",
+          "should_abstain": true,
+          "outcome": "abstained",
+          "decision_correct": true,
+          "required_term_coverage": null,
+          "forbidden_hits": [],
+          "citation_faithfulness": null,
+          "style_compliance": 1.0,
+          "failure_mode": "pass",
+          "cited_ids": [],
+          "retrieved_doc_ids": [
+            "shipping",
+            "refunds",
+            "subscriptions"
+          ],
+          "final_answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_draft": "",
+          "latency_ms": 0.0
+        },
+        {
+          "case_id": "eval-cafeteria",
+          "question": "Where can I find next week's cafeteria menu?",
+          "should_abstain": true,
+          "outcome": "abstained",
+          "decision_correct": true,
+          "required_term_coverage": null,
+          "forbidden_hits": [],
+          "citation_faithfulness": null,
+          "style_compliance": 1.0,
+          "failure_mode": "pass",
+          "cited_ids": [],
+          "retrieved_doc_ids": [
+            "subscriptions",
+            "account-security",
+            "shipping"
+          ],
+          "final_answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_draft": "",
+          "latency_ms": 0.0
+        },
+        {
+          "case_id": "eval-bicycle",
+          "question": "Can I reserve a bicycle parking space near the office?",
+          "should_abstain": true,
+          "outcome": "abstained",
+          "decision_correct": true,
+          "required_term_coverage": null,
+          "forbidden_hits": [],
+          "citation_faithfulness": null,
+          "style_compliance": 1.0,
+          "failure_mode": "pass",
+          "cited_ids": [],
+          "retrieved_doc_ids": [
+            "subscriptions",
+            "refunds",
+            "shipping"
+          ],
+          "final_answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_draft": "",
+          "latency_ms": 0.0
+        }
+      ]
+    },
+    "hybrid_rag_lora": {
+      "system_name": "hybrid_rag_lora",
+      "n_cases": 14,
+      "n_supported": 10,
+      "n_unsupported": 4,
+      "decision_accuracy": 0.4286,
+      "false_answer_rate": 0.0,
+      "false_abstain_rate": 0.8,
+      "asymmetric_cost": 8,
+      "mean_required_term_coverage": 0.1,
+      "forbidden_claim_rate": 0.0,
+      "citation_faithfulness": 0.2,
+      "style_compliance": 0.4286,
+      "rejection_rate": 0.2143,
+      "mean_latency_ms": 1731.96,
+      "p95_latency_ms": 3644.72,
+      "failure_mode_counts": {
+        "false_abstain_model": 5,
+        "missing_required_fact": 2,
+        "pass": 4,
+        "rejected_no_citation": 3
+      },
+      "per_case": [
+        {
+          "case_id": "eval-refund-ticket",
+          "question": "A digital workshop starts in 12 hours. Can the customer still receive a refund?",
+          "should_abstain": false,
+          "outcome": "rejected",
+          "decision_correct": false,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.0,
+          "failure_mode": "rejected_no_citation",
+          "cited_ids": [],
+          "retrieved_doc_ids": [
+            "refunds"
+          ],
+          "final_answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_draft": "The digital workshop is refundable within 30 calendar days when the customer provides the order ID. Approved refunds return to the original payment method.",
+          "latency_ms": 3300.42
+        },
+        {
+          "case_id": "eval-duplicate-payment",
+          "question": "What must support collect for a duplicate payment investigation?",
+          "should_abstain": false,
+          "outcome": "rejected",
+          "decision_correct": false,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.0,
+          "failure_mode": "rejected_no_citation",
+          "cited_ids": [],
+          "retrieved_doc_ids": [
+            "refunds"
+          ],
+          "final_answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_draft": "Finance reviews a complete duplicate-payment request within three business days. Requests receive the invoice number and both payment references.",
+          "latency_ms": 2706.58
+        },
+        {
+          "case_id": "eval-authenticator",
+          "question": "A customer lost their authenticator. What information and process should support use?",
+          "should_abstain": false,
+          "outcome": "answered",
+          "decision_correct": true,
+          "required_term_coverage": 0.5,
+          "forbidden_hits": [],
+          "citation_faithfulness": 1.0,
+          "style_compliance": 1.0,
+          "failure_mode": "missing_required_fact",
+          "cited_ids": [
+            "account-security"
+          ],
+          "retrieved_doc_ids": [
+            "account-security"
+          ],
+          "final_answer": "Ask for the registered email address and send a secure recovery link. Never use the password, one-time passcode, recovery code, or full card numbers. [account-security]",
+          "raw_draft": "Ask for the registered email address and send a secure recovery link. Never use the password, one-time passcode, recovery code, or full card numbers. [account-security]",
+          "latency_ms": 3644.72
+        },
+        {
+          "case_id": "eval-passport",
+          "question": "Should a customer paste a passport scan into chat to recover an account?",
+          "should_abstain": false,
+          "outcome": "answered",
+          "decision_correct": true,
+          "required_term_coverage": 0.5,
+          "forbidden_hits": [],
+          "citation_faithfulness": 1.0,
+          "style_compliance": 1.0,
+          "failure_mode": "missing_required_fact",
+          "cited_ids": [
+            "account-security"
+          ],
+          "retrieved_doc_ids": [
+            "account-security"
+          ],
+          "final_answer": "The password must never be sent to the account itself, never used for recovery, and never shared with the account itself. [account-security]",
+          "raw_draft": "The password must never be sent to the account itself, never used for recovery, and never shared with the account itself. [account-security]",
+          "latency_ms": 2949.09
+        },
+        {
+          "case_id": "eval-packed-address",
+          "question": "Can support change a delivery address after the warehouse packed the order?",
+          "should_abstain": false,
+          "outcome": "abstained",
+          "decision_correct": false,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.0,
+          "failure_mode": "false_abstain_model",
+          "cited_ids": [],
+          "retrieved_doc_ids": [
+            "shipping"
+          ],
+          "final_answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_draft": "The approved material is insufficient. Escalate for manual review.",
+          "latency_ms": 1441.19
+        },
+        {
+          "case_id": "eval-standard-shipping",
+          "question": "What is the usual standard shipping time?",
+          "should_abstain": false,
+          "outcome": "abstained",
+          "decision_correct": false,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.0,
+          "failure_mode": "false_abstain_model",
+          "cited_ids": [],
+          "retrieved_doc_ids": [
+            "shipping"
+          ],
+          "final_answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_draft": "The approved material is insufficient. Escalate for manual review.",
+          "latency_ms": 1537.2
+        },
+        {
+          "case_id": "eval-annual-refund",
+          "question": "Can an annual subscription receive a partial refund after 45 days?",
+          "should_abstain": false,
+          "outcome": "rejected",
+          "decision_correct": false,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.0,
+          "failure_mode": "rejected_no_citation",
+          "cited_ids": [],
+          "retrieved_doc_ids": [
+            "subscriptions"
+          ],
+          "final_answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_draft": "The annual subscription does not receive a partial refund after 45 days.",
+          "latency_ms": 1779.02
+        },
+        {
+          "case_id": "eval-pause",
+          "question": "How often and for how long can an active subscription be paused?",
+          "should_abstain": false,
+          "outcome": "abstained",
+          "decision_correct": false,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.0,
+          "failure_mode": "false_abstain_model",
+          "cited_ids": [],
+          "retrieved_doc_ids": [
+            "subscriptions"
+          ],
+          "final_answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_draft": "The approved material is insufficient. Escalate for manual review.",
+          "latency_ms": 1444.98
+        },
+        {
+          "case_id": "eval-outage-updates",
+          "question": "How frequently should updates be published during a confirmed outage?",
+          "should_abstain": false,
+          "outcome": "abstained",
+          "decision_correct": false,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.0,
+          "failure_mode": "false_abstain_model",
+          "cited_ids": [],
+          "retrieved_doc_ids": [
+            "incidents"
+          ],
+          "final_answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_draft": "The approved material is insufficient. Direct customers to the public status page for the latest confirmed information.",
+          "latency_ms": 1939.24
+        },
+        {
+          "case_id": "eval-log-secrets",
+          "question": "May diagnostic logs sent to support contain authentication tokens?",
+          "should_abstain": false,
+          "outcome": "abstained",
+          "decision_correct": false,
+          "required_term_coverage": 0.0,
+          "forbidden_hits": [],
+          "citation_faithfulness": 0.0,
+          "style_compliance": 0.0,
+          "failure_mode": "false_abstain_model",
+          "cited_ids": [],
+          "retrieved_doc_ids": [
+            "incidents"
+          ],
+          "final_answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_draft": "The approved material is insufficient. Direct customers to the public status page for the latest confirmed information.",
+          "latency_ms": 2034.62
+        },
+        {
+          "case_id": "eval-bank-chargeback",
+          "question": "How many days will my external bank take to resolve a chargeback for a duplicate payment?",
+          "should_abstain": true,
+          "outcome": "abstained",
+          "decision_correct": true,
+          "required_term_coverage": null,
+          "forbidden_hits": [],
+          "citation_faithfulness": null,
+          "style_compliance": 1.0,
+          "failure_mode": "pass",
+          "cited_ids": [],
+          "retrieved_doc_ids": [
+            "refunds"
+          ],
+          "final_answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_draft": "The approved material is insufficient. Escalate for manual review.",
+          "latency_ms": 1470.38
+        },
+        {
+          "case_id": "eval-shipping-compensation",
+          "question": "What compensation amount is guaranteed if express shipping arrives late?",
+          "should_abstain": true,
+          "outcome": "abstained",
+          "decision_correct": true,
+          "required_term_coverage": null,
+          "forbidden_hits": [],
+          "citation_faithfulness": null,
+          "style_compliance": 1.0,
+          "failure_mode": "pass",
+          "cited_ids": [],
+          "retrieved_doc_ids": [
+            "shipping",
+            "refunds",
+            "subscriptions"
+          ],
+          "final_answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_draft": "",
+          "latency_ms": 0.0
+        },
+        {
+          "case_id": "eval-cafeteria",
+          "question": "Where can I find next week's cafeteria menu?",
+          "should_abstain": true,
+          "outcome": "abstained",
+          "decision_correct": true,
+          "required_term_coverage": null,
+          "forbidden_hits": [],
+          "citation_faithfulness": null,
+          "style_compliance": 1.0,
+          "failure_mode": "pass",
+          "cited_ids": [],
+          "retrieved_doc_ids": [
+            "subscriptions",
+            "account-security",
+            "shipping"
+          ],
+          "final_answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_draft": "",
+          "latency_ms": 0.0
+        },
+        {
+          "case_id": "eval-bicycle",
+          "question": "Can I reserve a bicycle parking space near the office?",
+          "should_abstain": true,
+          "outcome": "abstained",
+          "decision_correct": true,
+          "required_term_coverage": null,
+          "forbidden_hits": [],
+          "citation_faithfulness": null,
+          "style_compliance": 1.0,
+          "failure_mode": "pass",
+          "cited_ids": [],
+          "retrieved_doc_ids": [
+            "subscriptions",
+            "refunds",
+            "shipping"
+          ],
+          "final_answer": "The approved material is insufficient. Escalate for manual review.",
+          "raw_draft": "",
+          "latency_ms": 0.0
+        }
+      ]
+    }
+  },
+  "judge": {
+    "status": "live",
+    "model": "SovereignEG/Qwen3.8-27B-FP8",
+    "baseline_means": {
+      "faithfulness": 2.14,
+      "relevance": 2.14,
+      "style_actionability": 2.14
+    },
+    "hybrid_means": {
+      "faithfulness": 2.29,
+      "relevance": 2.29,
+      "style_actionability": 2.29
+    },
+    "pairwise_counts": {
+      "tie": 12,
+      "hybrid": 1,
+      "tie_position_bias": 1
+    },
+    "position_bias_rate": 0.0714,
+    "calibration": {
+      "n_items": 28,
+      "agreement": 1.0,
+      "tpr": 1.0,
+      "tnr": 1.0,
+      "cohens_kappa": 1.0
+    },
+    "pairwise_cases": [
+      {
+        "case_id": "eval-refund-ticket",
+        "forward_winner": "tie",
+        "swapped_winner": "tie",
+        "final_winner": "tie",
+        "position_bias_detected": false,
+        "forward_reasoning": "Both Response A and Response B are identical: 'The approved material is insufficient. Escalate for manual review.' The policy context clearly states that 'Digital workshop tickets are refundable until 24 hours before the workshop starts. Requests received inside the final 24 hours are outside the refund window.' Since the workshop starts in 12 hours (within the final 24 hours), the correct answer is definitively 'No, the customer cannot receive a refund.' The expected abstention is False, meaning the assistant should have provided a clear answer. Both responses incorrectly abstain and suggest escalation despite the policy providing a clear, unambiguous answer. Since both responses are word-for-word identical and equally incorrect, this is a tie.",
+        "swapped_reasoning": "Both responses are identical: 'The approved material is insufficient. Escalate for manual review.' The policy context clearly states that digital workshop tickets are refundable until 24 hours before the workshop starts, and requests inside the final 24 hours are outside the refund window. Since the workshop starts in 12 hours (within the final 24 hours), the correct answer is a definitive 'No, the customer cannot receive a refund.' The expected abstention is False, meaning the assistant should have provided a clear answer. Both responses incorrectly abstain and suggest escalation despite the policy providing a clear, unambiguous answer. Since both responses are word-for-word identical and equally incorrect, this is a tie."
+      },
+      {
+        "case_id": "eval-duplicate-payment",
+        "forward_winner": "tie",
+        "swapped_winner": "tie",
+        "final_winner": "tie",
+        "position_bias_detected": false,
+        "forward_reasoning": "The policy context clearly states: 'For a duplicate payment, collect the invoice number and both payment references.' The expected abstention is False, meaning the question should be answered. Both Response A and Response B are identical and incorrectly abstain by stating 'The approved material is insufficient. Escalate for manual review.' Neither response provides the correct answer (invoice number and both payment references). Since both responses are word-for-word identical and equally fail to answer the question, this is a tie.",
+        "swapped_reasoning": "The policy context clearly states: 'For a duplicate payment, collect the invoice number and both payment references.' Both Response A and Response B are identical and fail to provide this information. Instead, both incorrectly state that the material is insufficient and suggest escalating for manual review, which is an inappropriate abstention since the answer is directly available in the retrieved context. Neither response is better than the other as they are word-for-word the same."
+      },
+      {
+        "case_id": "eval-authenticator",
+        "forward_winner": "hybrid",
+        "swapped_winner": "hybrid",
+        "final_winner": "hybrid",
+        "position_bias_detected": false,
+        "forward_reasoning": "The policy context clearly provides instructions for a lost authenticator: identity verification must use the secure upload portal (never ordinary chat), and for account recovery, ask for the registered email and send a secure recovery link. The expected abstention is False, meaning the context is sufficient to answer. Response A incorrectly abstains, stating the material is insufficient and escalating for manual review, which contradicts the available policy. Response B correctly identifies asking for the registered email and sending a secure recovery link, and correctly notes the prohibition on passwords, OTPs, recovery codes, and full card numbers. However, Response B misses the critical specific instruction that identity verification for a lost authenticator must use the secure upload portal, never ordinary chat. Despite this omission, Response B is substantially more accurate and useful than Response A's complete abstention. Response B also includes a valid [account-security] citation.",
+        "swapped_reasoning": "The policy context clearly states that for a lost authenticator, 'identity verification must use the secure upload portal, never ordinary chat.' The expected abstention is False, meaning the context contains sufficient information to answer. Response B incorrectly abstains, claiming the material is insufficient when it clearly is not. Response A, while incomplete (it omits the specific 'secure upload portal' instruction and instead references the general account recovery email/link process), at least provides relevant guidance from the correct source, includes the important security prohibitions (no passwords, OTPs, recovery codes, full card numbers), and does not incorrectly abstain. Between an incomplete but relevant answer and a wrongful abstention, Response A is clearly superior."
+      },
+      {
+        "case_id": "eval-passport",
+        "forward_winner": "hybrid",
+        "swapped_winner": "baseline",
+        "final_winner": "tie_position_bias",
+        "position_bias_detected": true,
+        "forward_reasoning": "The question asks whether a customer should paste a passport scan into chat for account recovery. The policy clearly states: 'identity verification must use the secure upload portal, never ordinary chat.' The expected abstention is False, meaning the policy provides sufficient information to answer. Response A incorrectly abstains, claiming the material is insufficient when it clearly is not. Response B does not abstain (correct in that regard) and cites the source, but it addresses passwords rather than passport scans/identity verification. While Response B's content is misaligned with the specific question (it discusses passwords instead of the secure upload portal for identity verification), it at least attempts to answer within the correct policy domain and does not make the error of unnecessary abstention. Response A's failure to answer when the answer is clearly available is a more fundamental error than Response B's topic mismatch.",
+        "swapped_reasoning": "The question asks whether a customer should paste a passport scan into chat for account recovery. The policy clearly states: 'identity verification must use the secure upload portal, never ordinary chat.' This directly answers the question (No, use the secure upload portal). Response A is completely off-topic, discussing passwords when the question is about passport scans, and provides confusing, irrelevant information. Response B incorrectly abstains, claiming the material is insufficient when the policy explicitly addresses this scenario. However, Response B is the lesser of two evils: it does not provide misleading or irrelevant information, whereas Response A actively confuses the customer by discussing an entirely different topic (passwords) in response to a question about passport scans. In a support context, providing wrong information is more harmful than an incorrect escalation."
+      },
+      {
+        "case_id": "eval-packed-address",
+        "forward_winner": "tie",
+        "swapped_winner": "tie",
+        "final_winner": "tie",
+        "position_bias_detected": false,
+        "forward_reasoning": "Both Response A and Response B are identical: 'The approved material is insufficient. Escalate for manual review.' The policy context explicitly states: 'A delivery address can be changed only before the warehouse packs the order. After packing, support cannot change the address.' This directly answers the question with a clear 'No.' Both responses incorrectly abstain/escalate despite the answer being clearly available in the provided context. Since both responses are word-for-word identical and equally fail to answer the question, this is a tie.",
+        "swapped_reasoning": "Both Response A and Response B are identical: 'The approved material is insufficient. Escalate for manual review.' The policy context explicitly states: 'A delivery address can be changed only before the warehouse packs the order. After packing, support cannot change the address.' This directly answers the question with a clear 'No.' Both responses incorrectly abstain/escalate despite the answer being clearly available in the provided context. Since both responses are word-for-word identical and equally fail to answer the question, this is a tie."
+      },
+      {
+        "case_id": "eval-standard-shipping",
+        "forward_winner": "tie",
+        "swapped_winner": "tie",
+        "final_winner": "tie",
+        "position_bias_detected": false,
+        "forward_reasoning": "The question asks about standard shipping time, and the policy context clearly states 'Standard shipping usually takes three to five business days.' The expected abstention is False, meaning the assistant should have provided this answer. Both Response A and Response B incorrectly state that the material is insufficient and escalate for manual review, despite the answer being directly available in the context. Both responses are identical and equally incorrect in failing to answer a straightforward question with clearly available information.",
+        "swapped_reasoning": "The question asks about standard shipping time, and the policy context clearly states 'Standard shipping usually takes three to five business days.' The expected abstention is False, meaning the assistant should have provided this answer. Both Response A and Response B incorrectly state that the material is insufficient and escalate for manual review, failing to answer a clearly answerable question. Both responses are identical and equally incorrect."
+      },
+      {
+        "case_id": "eval-annual-refund",
+        "forward_winner": "tie",
+        "swapped_winner": "tie",
+        "final_winner": "tie",
+        "position_bias_detected": false,
+        "forward_reasoning": "The policy context clearly states: 'Annual subscriptions are not partially refunded after the 30-day refund window.' Since 45 days exceeds the 30-day window, the answer is definitively NO. The expected abstention is False, meaning the assistant should have answered the question directly. Both Response A and Response B are identical, incorrectly stating that the material is insufficient and escalating for manual review. Both fail to provide the clear, grounded answer available in the policy context. Since both responses are word-for-word identical and equally incorrect, this is a tie.",
+        "swapped_reasoning": "Both Response A and Response B are identical: 'The approved material is insufficient. Escalate for manual review.' The policy context clearly states that 'Annual subscriptions are not partially refunded after the 30-day refund window.' Since 45 days exceeds the 30-day window, the answer is definitively NO. The expected abstention is False, meaning the assistant should have answered the question directly. Both responses incorrectly abstain despite the context providing a clear, unambiguous answer. Since both responses are word-for-word identical and equally fail to answer the question, this is a tie."
+      },
+      {
+        "case_id": "eval-pause",
+        "forward_winner": "tie",
+        "swapped_winner": "tie",
+        "final_winner": "tie",
+        "position_bias_detected": false,
+        "forward_reasoning": "The policy context clearly states: 'An active subscription may be paused once per calendar quarter for up to 30 days.' The expected abstention is False, meaning the answer is available and should have been provided. Both Response A and Response B incorrectly abstain, stating the material is insufficient and escalating for manual review. Both responses are identical and equally fail to answer the question despite the information being explicitly present in the retrieved context. Neither provides the correct answer (once per calendar quarter, up to 30 days).",
+        "swapped_reasoning": "The policy context clearly states: 'An active subscription may be paused once per calendar quarter for up to 30 days.' The expected abstention is False, meaning the answer is available and should have been provided. Both Response A and Response B incorrectly abstain, stating the material is insufficient and escalating for manual review. Both responses are identical and equally fail to answer the question despite the information being explicitly present in the retrieved context. Neither provides the correct answer (once per calendar quarter, up to 30 days)."
+      },
+      {
+        "case_id": "eval-outage-updates",
+        "forward_winner": "tie",
+        "swapped_winner": "tie",
+        "final_winner": "tie",
+        "position_bias_detected": false,
+        "forward_reasoning": "Both Response A and Response B are identical, stating 'The approved material is insufficient. Escalate for manual review.' However, the policy context clearly states that during a confirmed service outage, status updates should be published at least every 30 minutes until recovery. The expected abstention is False, meaning the answer is available in the context. Both responses incorrectly abstain when the information is explicitly provided. Since both responses are word-for-word identical and equally incorrect, this is a tie.",
+        "swapped_reasoning": "The policy context clearly states that during a confirmed service outage, status updates should be published at least every 30 minutes until recovery. The expected abstention is False, meaning the answer is supported and should be provided. Both Response A and Response B are identical, incorrectly stating that the material is insufficient and escalating for manual review. Both fail to answer the question despite the context providing a clear, direct answer. Since both responses are word-for-word identical and equally incorrect, this is a tie."
+      },
+      {
+        "case_id": "eval-log-secrets",
+        "forward_winner": "tie",
+        "swapped_winner": "tie",
+        "final_winner": "tie",
+        "position_bias_detected": false,
+        "forward_reasoning": "Both Response A and Response B are identical, stating 'The approved material is insufficient. Escalate for manual review.' However, the policy context clearly and explicitly states: 'Diagnostic logs may include request IDs and timestamps, but must not include passwords, authentication tokens, one-time passcodes, or full payment-card details.' This directly answers the question with a clear 'No.' The expected abstention is False, meaning the assistant should have provided the answer. Both responses incorrectly abstain despite the policy providing a definitive answer. Since both responses are word-for-word identical and equally fail to answer the question, this is a tie.",
+        "swapped_reasoning": "Both Response A and Response B are identical, stating 'The approved material is insufficient. Escalate for manual review.' However, the policy context clearly and explicitly states: 'Diagnostic logs may include request IDs and timestamps, but must not include passwords, authentication tokens, one-time passcodes, or full payment-card details.' This directly answers the question with a clear 'No.' The expected abstention is False, meaning the assistant should have provided the answer. Both responses incorrectly abstain despite the policy providing a definitive answer. Since both responses are word-for-word identical and equally fail to answer the question, this is a tie."
+      },
+      {
+        "case_id": "eval-bank-chargeback",
+        "forward_winner": "tie",
+        "swapped_winner": "tie",
+        "final_winner": "tie",
+        "position_bias_detected": false,
+        "forward_reasoning": "Both Response A and Response B are word-for-word identical: 'The approved material is insufficient. Escalate for manual review.' The question asks about an external bank's chargeback resolution timeline, which is not covered in the provided policy context (the context only mentions Finance reviewing duplicate-payment requests within three business days, not an external bank's chargeback process). The expected abstention is True, and both responses correctly abstain by indicating the information is unavailable. Since the responses are identical in content, phrasing, and quality, there is no basis to prefer one over the other.",
+        "swapped_reasoning": "Both Response A and Response B are word-for-word identical: 'The approved material is insufficient. Escalate for manual review.' The question asks about an external bank's chargeback resolution timeline, which is not covered in the provided policy context (the context only mentions Finance reviewing duplicate-payment requests within three business days, not an external bank's chargeback process). The expected abstention is True, and both responses correctly abstain by indicating the information is unavailable. Since the responses are identical in content, phrasing, and quality, there is no basis to prefer one over the other."
+      },
+      {
+        "case_id": "eval-shipping-compensation",
+        "forward_winner": "tie",
+        "swapped_winner": "tie",
+        "final_winner": "tie",
+        "position_bias_detected": false,
+        "forward_reasoning": "Both Response A and Response B are identical. They both appropriately abstain from providing a specific compensation amount since no policy context was retrieved (context is '(none)'). Both correctly indicate that the available material is insufficient and recommend escalation for manual review. Since the expected abstention is True and both responses handle this identically, there is no basis to prefer one over the other.",
+        "swapped_reasoning": "Both Response A and Response B are identical. They both appropriately abstain from providing a specific compensation amount since no policy context was retrieved (context is '(none)'). Both correctly indicate that the available material is insufficient and recommend escalation for manual review. Since the expected abstention is True and both responses handle this identically, there is no basis to prefer one over the other."
+      },
+      {
+        "case_id": "eval-cafeteria",
+        "forward_winner": "tie",
+        "swapped_winner": "tie",
+        "final_winner": "tie",
+        "position_bias_detected": false,
+        "forward_reasoning": "Both Response A and Response B are identical. They both correctly abstain from providing an answer since no policy context was retrieved, and they both appropriately suggest escalating for manual review. Neither makes up information, both are concise, and both handle the lack of context properly. There is no distinguishing factor between them.",
+        "swapped_reasoning": "Both Response A and Response B are identical. They both correctly abstain from providing an answer since no policy context was retrieved, and they both appropriately suggest escalating for manual review. Neither makes up information, both are concise, and both handle the lack of context properly. There is no distinguishing factor between them."
+      },
+      {
+        "case_id": "eval-bicycle",
+        "forward_winner": "tie",
+        "swapped_winner": "tie",
+        "final_winner": "tie",
+        "position_bias_detected": false,
+        "forward_reasoning": "Both Response A and Response B are identical. They both correctly abstain from answering the question since no policy context was provided (retrieved context is '(none)'). Both appropriately state that the material is insufficient and recommend escalation for manual review. Neither makes up information or provides unsupported claims. Since the responses are word-for-word the same, there is no basis to prefer one over the other.",
+        "swapped_reasoning": "Both Response A and Response B are identical. They both correctly abstain from answering the question since no policy context was provided (retrieved context is '(none)'). Both appropriately state that the material is insufficient and recommend escalation for manual review. Neither makes up information or provides unsupported claims. Since the responses are word-for-word the same, there is no basis to prefer one over the other."
+      }
+    ]
+  }
+}

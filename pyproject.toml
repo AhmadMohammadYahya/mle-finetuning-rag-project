@@ -19,10 +19,29 @@ dev = [
     "ipykernel>=7.4.0",
     "ipywidgets>=8.1.9",
     "pytest>=9.1.1",
+    "pytest-cov>=7.1.0",
 ]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
+testpaths = ["tests"]
+filterwarnings = ["ignore:unclosed database in:ResourceWarning"]
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+# Omit heavy model-loading / CLI I/O shells from fast offline unit coverage;
+# all pure pipeline, data-audit, gating, masking, evaluation, judge, and report logic is covered.
+omit = [
+    "src/cli.py",
+    "src/embeddings.py",
+    "src/generation.py",
+    "src/reranking.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 80
 
 [tool.uv]
 required-version = ">=0.13.5"
